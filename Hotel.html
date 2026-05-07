@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AYSA — Hotel Memories</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&display=swap"
+    rel="stylesheet" />
+  <style>
+    :root {
+      --rose: #c8736a;
+      --rose-light: #e8a09a;
+      --gold: #c9a96e;
+      --amber: #d4856a;
+      --amber-light: #f0aa8a;
+      --cream: #f5efe8;
+      --dark: #0c0807;
+      --dark2: #160d0a;
+      --dark3: #1e1209;
+      --text: #ede0d5;
+      --muted: #9a8070;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background: var(--dark);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    ::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--dark);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--amber);
+      border-radius: 2px;
+    }
+
+    .heart {
+      position: fixed;
+      bottom: -40px;
+      z-index: 999;
+      pointer-events: none;
+      animation: floatUp 7s linear forwards;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: .9;
+      }
+
+      100% {
+        transform: translateY(-110vh) rotate(30deg) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1000;
+      padding: 18px 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to bottom, rgba(12, 8, 7, .95), transparent);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid rgba(212, 133, 106, .15);
+    }
+
+    .nav-brand {
+      text-decoration: none;
+    }
+
+    .nav-brand-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 2.2rem;
+      color: var(--amber-light);
+      text-shadow: 0 0 20px rgba(212, 133, 106, .4);
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-weight: 500;
+      transition: color .3s;
+    }
+
+    .back-btn:hover {
+      color: var(--amber-light);
+    }
+
+    /* HERO */
+    .page-hero {
+      height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      padding-bottom: 80px;
+      overflow: hidden;
+    }
+
+    .page-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=2560&q=90') center/cover no-repeat;
+      filter: brightness(.25) saturate(1.3) hue-rotate(10deg);
+      animation: slowPan 25s ease-in-out infinite alternate;
+    }
+
+    @keyframes slowPan {
+      from {
+        transform: scale(1.05);
+      }
+
+      to {
+        transform: scale(1.1) translateX(-1%);
+      }
+    }
+
+    .page-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 8, 7, 1) 15%, rgba(12, 8, 7, .4) 60%, transparent 100%);
+    }
+
+    .page-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 820px;
+      padding: 0 60px;
+    }
+
+    .page-hero-tag {
+      font-size: .65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 18px;
+      animation: fadeUp 1.5s .3s both;
+    }
+
+    .page-hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic, cursive;
+      font-size: clamp(3rem, 9vw, 7rem);
+      color: #fff;
+      line-height: 1;
+      text-shadow: 0 0 50px rgba(212, 133, 106, .5);
+      animation: fadeUp 1.5s .5s both;
+    }
+
+    .page-hero-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(.95rem, 2.2vw, 1.3rem);
+      color: var(--amber-light);
+      margin-top: 16px;
+      animation: fadeUp 1.5s .7s both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .story-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 100px 5vw;
+    }
+
+    /* Masonry-like photo gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-template-rows: auto auto;
+      gap: 3px;
+      margin-bottom: 100px;
+    }
+
+    .gal-item {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .gal-item:first-child {
+      grid-column: 1 / 3;
+      grid-row: 1 / 2;
+    }
+
+    .gal-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      min-height: 320px;
+      filter: brightness(.75) saturate(1.2);
+      transition: transform .9s ease, filter .7s;
+      display: block;
+    }
+
+    .gal-item:hover img {
+      transform: scale(1.05);
+      filter: brightness(.9) saturate(1.4);
+    }
+
+    .gal-item-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(12, 8, 7, .6) 20%, transparent 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 24px;
+    }
+
+    .gal-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: .95rem;
+      color: rgba(240, 170, 138, .8);
+    }
+
+    /* Memory moments */
+    .moments-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+      margin-bottom: 100px;
+    }
+
+    .moment-card {
+      background: rgba(255, 255, 255, .02);
+      border: 1px solid rgba(212, 133, 106, .12);
+      border-radius: 20px;
+      padding: 36px 28px;
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .8s ease, transform .8s ease, border-color .4s;
+    }
+
+    .moment-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .moment-card:hover {
+      border-color: rgba(212, 133, 106, .35);
+    }
+
+    .moment-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .moment-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--amber-light);
+      margin-bottom: 12px;
+    }
+
+    .moment-card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.9;
+      color: var(--text);
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      margin: 60px 0;
+      padding: 48px 64px;
+      border-left: 3px solid var(--amber);
+      background: rgba(212, 133, 106, .04);
+      border-radius: 0 16px 16px 0;
+    }
+
+    .pull-quote p {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.8rem, 5vw, 3.2rem);
+      color: var(--amber-light);
+      line-height: 1.3;
+    }
+
+    .pull-quote cite {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: .9rem;
+      color: var(--muted);
+      display: block;
+      margin-top: 12px;
+    }
+
+    .highlight {
+      color: var(--amber-light);
+      font-weight: 600;
+      font-style: normal;
+    }
+
+    /* Featured section */
+    .story-feature {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 72px;
+      align-items: center;
+      margin-bottom: 100px;
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity .9s, transform .9s;
+    }
+
+    .story-feature.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .story-img-wrap {
+      border-radius: 24px;
+      overflow: hidden;
+    }
+
+    .story-img-wrap img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      filter: brightness(.85);
+      transition: transform .8s, filter .8s;
+      display: block;
+      border-radius: 22px;
+    }
+
+    .story-img-wrap:hover img {
+      transform: scale(1.04);
+      filter: brightness(1);
+    }
+
+    .story-label {
+      font-size: .65rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .story-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--cream);
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .story-p {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      line-height: 2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+
+    .divider {
+      width: 50px;
+      height: 1px;
+      background: var(--amber);
+      display: block;
+      margin: 18px 0;
+    }
+
+    footer {
+      background: #060402;
+      padding: 60px 40px 30px;
+      border-top: 1px solid rgba(212, 133, 106, .15);
+      text-align: center;
+    }
+
+    .footer-title {
+      font-family: 'Great Vibes', cursive;
+      font-size: 3rem;
+      color: var(--amber-light);
+      margin-bottom: 12px;
+    }
+
+    .footer-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 20px;
+    }
+
+    .footer-bottom {
+      font-size: .72rem;
+      color: #4a3428;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-top: 24px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .75rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+
+    .footer-links a:hover {
+      color: var(--amber-light);
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        padding: 16px 24px;
+      }
+
+      .page-hero-content {
+        padding: 0 28px;
+      }
+
+      .gallery {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .gal-item:first-child {
+        grid-column: 1 / 3;
+      }
+
+      .story-feature {
+        grid-template-columns: 1fr;
+        gap: 36px;
+      }
+
+      .story-img-wrap img {
+        height: 280px;
+      }
+
+      .pull-quote {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .gallery {
+        grid-template-columns: 1fr;
+      }
+
+      .gal-item:first-child {
+        grid-column: 1;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <a class="nav-brand" href="index.html"><span class="nav-brand-title">AYSA</span></a>
+    <a class="back-btn" href="index.html">← Back to Story</a>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="page-hero-overlay"></div>
+    <div class="page-hero-content">
+      <span class="page-hero-tag">✦ Chapter Four ✦</span>
+      <h1 class="page-hero-title">Hotel Memories</h1>
+      <p class="page-hero-sub"><em>Between four walls and a thousand heartbeats, our world was complete.</em></p>
+    </div>
+  </div>
+
+  <div class="story-wrap">
+
+    <!-- Gallery -->
+    <div class="gallery">
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=2000&q=90" alt="Hotel room"
+          loading="lazy" />
+        <div class="gal-item-overlay"><span class="gal-label">A world of our own</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=1000&q=90"
+          alt="Quiet morning together" loading="lazy" />
+        <div class="gal-item-overlay">
+          <span class="gal-label">Quiet mornings</span>
+        </div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1000&q=90" alt="Hotel view"
+          loading="lazy" />
+        <div class="gal-item-overlay"><span class="gal-label">Evenings together</span></div>
+      </div>
+      <div class="gal-item">
+        <img src="https://images.unsplash.com/photo-1631049307264-da0ec9d70304?w=1000&q=90" alt="Cozy" loading="lazy" />
+        <div class="gal-item-overlay"><span class="gal-label">Shared laughter</span></div>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      <p>"Every hotel room became our entire universe — and you were the centre of it."</p>
+      <cite>— Every stay, every memory</cite>
+    </div>
+
+    <!-- Story Feature -->
+    <div class="story-feature" id="feat1">
+      <div class="story-img-wrap">
+        <img src="https://images.unsplash.com/photo-1590490360182-c33d57733427?w=1600&q=90" alt="Love and care"
+          loading="lazy" />
+      </div>
+      <div>
+        <span class="story-label">✦ The Little Moments ✦</span>
+        <h2 class="story-h2">Talking, Laughing, Loving 🏨</h2>
+        <span class="divider"></span>
+        <p class="story-p">We spend more time together in hotels during our <span class="highlight">love journey</span>.
+          Those walls hold countless memories that we created side by side, in the warmth of togetherness.</p>
+        <p class="story-p">We talk endlessly, laugh together, care for each other, and feed each other with so much
+          love. Every small act — every tiny, simple gesture — becomes a memory I carry deep in my heart forever.</p>
+      </div>
+    </div>
+
+    <!-- Moments Grid -->
+    <div class="moments-grid">
+      <div class="moment-card">
+        <span class="moment-icon">📸</span>
+        <h3>Pictures & Videos</h3>
+        <p>We take pictures, record videos, and capture little <span class="highlight">naughty moments</span> that make
+          our bond even stronger. Each frame holds an entire world of feeling.</p>
+      </div>
+      <div class="moment-card">
+        <span class="moment-icon">🤝</span>
+        <h3>Holding Hands</h3>
+        <p>Lying next to her, holding hands, listening to her heartbeat — those moments make the whole world disappear.
+          Time pauses, just for us.</p>
+      </div>
+      <div class="moment-card">
+        <span class="moment-icon">🍽️</span>
+        <h3>Feeding Each Other</h3>
+        <p>We feed each other, share meals, share moments. Happiness lives in the simplest of things when the right
+          person is beside you.</p>
+      </div>
+      <div class="moment-card">
+        <span class="moment-icon">🌃</span>
+        <h3>Our Own World</h3>
+        <p>Every hotel room becomes a chapter in our love story — filled with emotions, laughter, and memories that I
+          will never, ever forget. ❤️</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-title">Ashu & Sanju</div>
+    <p class="footer-quote"><em>"Even in the darkest times, our love shines the brightest."</em></p>
+    <div class="footer-links">
+      <a href="index.html">Home</a>
+      <a href="Travel.html">The Journey</a>
+      <a href="Home.html">First Meet</a>
+      <a href="Bike.html">Bike Rides</a>
+    </div>
+    <div class="footer-bottom">© 2025 Our Love Story · Made with ❤ by Ashu &amp; Sanju</div>
+  </footer>
+
+  <script>
+    function spawnHeart() {
+      const h = document.createElement('div'); h.className = 'heart';
+      const emojis = ['❤', '💕', '🌹', '💖', '✨'];
+      h.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = (Math.random() * 14 + 10) + 'px';
+      h.style.animationDuration = (Math.random() * 4 + 5) + 's';
+      h.style.color = Math.random() > .5 ? '#f0aa8a' : '#e8a09a';
+      document.body.appendChild(h);
+      setTimeout(() => h.remove(), 9000);
+    }
+    setInterval(spawnHeart, 700);
+
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: .1 });
+    document.querySelectorAll('.moment-card, .story-feature').forEach(s => obs.observe(s));
+  </script>
+</body>
+
+</html>
